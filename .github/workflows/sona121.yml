@@ -1,0 +1,16 @@
+name: Publish Sona 1.2.1
+on:
+  push:
+    branches: [sona-1.2.1]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo '2c2e2403348162181c0c953687387c2db98e48484f5a6db30d87b608a588b768  Sona-1.2.1-Setup.exe' | sha256sum -c -
+          gh release create v1.2.1 Sona-1.2.1-Setup.exe --target "$GITHUB_SHA" --latest=false --title "Sona 1.2.1" --notes "Windows 64비트 설치형 · Sona 아이콘 및 업데이트 확인"
+        env:
+          GH_TOKEN: ${{ github.token }}
