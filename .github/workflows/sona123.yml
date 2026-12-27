@@ -1,0 +1,16 @@
+name: Publish Sona 1.2.3
+on:
+  push:
+    branches: [sona-1.2.3]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          echo '729dab3d6cff457e502b9fcd2fd534612e47f8d146023fbebb745c1232bdc711  Sona-1.2.3-Setup.exe' | sha256sum -c -
+          gh release create v1.2.3 Sona-1.2.3-Setup.exe --target "$GITHUB_SHA" --latest=false --title "Sona 1.2.3" --notes "Windows 64비트 설치형 · 저작권 및 YouTube 이용약관 안내, 오픈소스 라이선스와 데이터 처리 고지 추가"
+        env:
+          GH_TOKEN: ${{ github.token }}
